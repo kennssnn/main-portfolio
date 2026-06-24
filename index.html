@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENT — Developer & Designer</title>
+
+  <!-- Google Fonts: Space Grotesk (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Blocking theme init: runs before paint to prevent flash of wrong theme -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('kent_theme');
+      var theme = saved === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.addEventListener('DOMContentLoaded', function() {
+        document.body.setAttribute('data-theme', theme);
+      });
+    })();
+  </script>
+</head>
+<body data-theme="dark">
+
+  <!-- ─── PAGE LOADER OVERLAY ─── -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__ring">
+      <div class="loader__inner"></div>
+    </div>
+  </div>
+
+  <!-- ─── HEADER / NAV ─── -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+
+      <!-- Brand / Logo -->
+      <a href="#" class="header__brand" data-nav="home" aria-label="Kent — Home">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">KENT</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav__list" role="list">
+          <li><a class="nav__link active" data-nav="home"  href="#">Home</a></li>
+          <li><a class="nav__link"        data-nav="projects" href="#">Projects</a></li>
+          <li><a class="nav__link"        data-nav="about"    href="#">About</a></li>
+          <li><a class="nav__link"        data-nav="contacts" href="#">Contacts</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="header__controls">
+        <!-- Theme Toggle -->
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle light/dark mode"
+          title="Toggle theme"
+        >
+          <!-- Sun icon (light mode indicator) -->
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon icon (dark mode indicator) -->
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav__list" role="list">
+        <li><a class="mobile-nav__link" data-nav="home"     href="#">Home</a></li>
+        <li><a class="mobile-nav__link" data-nav="projects" href="#">Projects</a></li>
+        <li><a class="mobile-nav__link" data-nav="about"    href="#">About</a></li>
+        <li><a class="mobile-nav__link" data-nav="contacts" href="#">Contacts</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="main" id="main-content">
+
+    <!-- ══ SECTION: HOME ══ -->
+    <section id="section-home" class="section section--home is-active" aria-label="Home">
+      <span class="section__watermark" aria-hidden="true">01</span>
+
+      <div class="home__content">
+        <p class="home__eyebrow">Available for work</p>
+
+        <h1 class="home__headline">
+          <span class="headline__line headline__line--muted">Hello, I'm</span>
+          <span class="headline__line headline__line--name">Kent.</span>
+        </h1>
+
+        <p class="home__sub">
+          Full-Stack <span class="text-accent">Developer</span>
+          &amp; Creative <span class="text-accent">Designer</span>
+        </p>
+
+        <div class="home__actions">
+          <a class="btn btn--outline" data-nav="projects" href="#">View Projects</a>
+          <a class="btn btn--ghost" data-nav="contacts" href="#">Get In Touch</a>
+        </div>
+      </div>
+
+      <!-- Decorative grid lines -->
+      <div class="home__deco" aria-hidden="true">
+        <div class="deco__line deco__line--v1"></div>
+        <div class="deco__line deco__line--v2"></div>
+        <div class="deco__line deco__line--h1"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION: PROJECTS ══ -->
+    <section id="section-projects" class="section section--projects" aria-label="Projects" hidden>
+      <span class="section__watermark" aria-hidden="true">02</span>
+
+      <div class="section__header">
+        <p class="section__label">Selected Work</p>
+        <h2 class="section__title">Projects</h2>
+      </div>
+
+      <!-- VIEW A: The Category Gateway Selection -->
+      <div id="projects-gateway" class="projects-gateway">
+        <div class="category-list" role="list">
+          
+          <!-- Category 1: Websites -->
+          <div class="category-block" role="button" tabindex="0" data-category="websites">
+            <span class="category-block__wm" aria-hidden="true">W</span>
+            <div class="category-block__inner">
+              <div class="category-block__meta">
+                <span class="category-block__num">01</span>
+                <span class="category-block__count" id="count-websites">0 projects</span>
+              </div>
+              <div class="category-block__body">
+                <h3 class="category-block__label">Websites</h3>
+                <p class="category-block__sub">Full-stack web applications, dynamic UIs</p>
+              </div>
+              <span class="category-block__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Video Editing -->
+          <div class="category-block" role="button" tabindex="0" data-category="video-editing">
+            <span class="category-block__wm" aria-hidden="true">V</span>
+            <div class="category-block__inner">
+              <div class="category-block__meta">
+                <span class="category-block__num">02</span>
+                <span class="category-block__count" id="count-video-editing">0 projects</span>
+              </div>
+              <div class="category-block__body">
+                <h3 class="category-block__label">Video Editing</h3>
+                <p class="category-block__sub">High-retention video edits, color grading, and dynamic pacing reels.</p>
+              </div>
+              <span class="category-block__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Design -->
+          <div class="category-block" role="button" tabindex="0" data-category="design">
+            <span class="category-block__wm" aria-hidden="true">D</span>
+            <div class="category-block__inner">
+              <div class="category-block__meta">
+                <span class="category-block__num">03</span>
+                <span class="category-block__count" id="count-design">0 projects</span>
+              </div>
+              <div class="category-block__body">
+                <h3 class="category-block__label">Graphic &amp; Clothing Design</h3>
+                <p class="category-block__sub">Unique mockup designs</p>
+              </div>
+              <span class="category-block__arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VIEW B: Filtered Project Content Listing (Hidden Initially) -->
+      <div id="projects-listing" class="projects-listing" style="display: none;">
+        <div class="listing__topbar">
+          <button id="btn-back-to-categories" class="listing__back" aria-label="Go back to project categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to Categories</span>
+          </button>
+          <span id="listing-breadcrumb" class="listing__breadcrumb">Category Name</span>
+        </div>
+
+        <!-- Populated dynamically via app.js -->
+        <div id="projects-list" class="projects-list" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION: ABOUT ══ -->
+    <section id="section-about" class="section section--about" aria-label="About" hidden>
+      <span class="section__watermark" aria-hidden="true">03</span>
+
+      <div class="section__header">
+        <p class="section__label">Who I Am</p>
+        <h2 class="section__title">About</h2>
+      </div>
+
+      <div class="about__grid">
+        <!-- Bio block -->
+        <div class="about__bio">
+          <p class="about__intro">
+            Hi, Im Kent. Im a developer and digital creator working toward financial independence by doing what I do best: building clean web apps, editing high-energy video, and designing sharp visuals. I hold my work to a high standard, and if you have a vision, Im fully committed to making it happen.
+          </p>
+          <p class="about__body">
+           live your life to the fullest
+          </p>
+          <a class="btn btn--outline" href="Kent_Magalang_Resume.docx" aria-label="Download Resume">Download CV</a>
+        </div>
+
+        <!-- Expertise blocks — rendered by app.js -->
+        <div id="expertise-list" class="expertise-list" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION: CONTACTS ══ -->
+    <section id="section-contacts" class="section section--contacts" aria-label="Contacts" hidden>
+      <span class="section__watermark" aria-hidden="true">04</span>
+
+      <div class="section__header">
+        <p class="section__label">Let's Connect</p>
+        <h2 class="section__title">Contacts</h2>
+      </div>
+
+      <div class="contacts__layout">
+        <div class="contacts__cta">
+          <p class="contacts__headline">Have a project in mind?</p>
+          <p class="contacts__body">Whether you're looking to build something new, redesign what exists, or just want to say hello and im free to hear.</p>
+          <a class="btn btn--outline" href="mailto:hello@kent.dev">hello@kent</a>
+        </div>
+
+        <!-- Social links rendered by app.js -->
+        <ul id="social-list" class="social-list" role="list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <p class="footer__copy">&copy; 2025 Kent. Crafted with intent. Valorant inspired UI</p>
+      <p class="footer__stack">HTML · CSS · JS</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
